@@ -1,0 +1,378 @@
+openapi: 3.1.0
+info:
+  title: Work Journal API
+  version: 1.1.0
+  description: REST API for прораб work log (журнал работ). Updated after clarify session 2026-05-25.
+
+servers:
+  - url: http://localhost:3000/api
+    description: Local backend
+
+tags:
+  - name: auth
+  - name: work-types
+  - name: measurement-units
+  - name: executors
+  - name: work-log-entries
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserRole:
+      type: string
+      enum: [foreman, admin]
+
+    ErrorResponse:
+      type: object
+      required: [statusCode, message]
+      properties:
+        statusCode:
+          type: integer
+        message:
+          type: string
+        error:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    LoginResponse:
+      type: object
+      required: [accessToken, role]
+      properties:
+        accessToken:
+          type: string
+        role:
+          $ref: '#/components/schemas/UserRole'
+
+    WorkType:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+
+    MeasurementUnit:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 32
+
+    Executor:
+      type: object
+      required: [id, fullName]
+      properties:
+        id:
+          type: string
+          format: uuid
+        fullName:
+          type: string
+          maxLength: 200
+
+    WorkLogEntry:
+      type: object
+      required:
+        - id
+        - performedOn
+        - workType
+        - volume
+        - unit
+        - executorName
+        - canMutate
+      properties:
+        id:
+          type: string
+          format: uuid
+        performedOn:
+          type: string
+          format: date
+        workType:
+          $ref: '#/components/schemas/WorkType'
+        volume:
+          type: number
+          minimum: 0.001
+        unit:
+          type: string
+          description: Resolved unit label (from catalog or Other)
+        executorName:
+          type: string
+        createdById:
+          type: string
+          format: uuid
+        canMutate:
+          type: boolean
+          description: true if current user may PATCH/DELETE this entry
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CreateWorkLogEntryRequest:
+      type: object
+      required: [performedOn, workTypeId, volume, unit, executorName]
+      properties:
+        performedOn:
+          type: string
+          format: date
+          description: Must not be after today (FR-012)
+        workTypeId:
+          type: string
+          format: uuid
+        volume:
+          type: number
+          minimum: 0.001
+        unit:
+          type: string
+          minLength: 1
+          maxLength: 32
+          description: Catalog unit name or custom text when Other selected
+        executorName:
+          type: string
+          minLength: 2
+          maxLength: 200
+          description: Catalog executor FIO or custom when Other selected
+
+    UpdateWorkLogEntryRequest:
+      type: object
+      properties:
+        performedOn:
+          type: string
+          format: date
+        workTypeId:
+          type: string
+          format: uuid
+        volume:
+          type: number
+          minimum: 0.001
+        unit:
+          type: string
+          maxLength: 32
+        executorName:
+          type: string
+          maxLength: 200
+
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Login and receive JWT with role
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials
+
+  /work-types:
+    get:
+      tags: [work-types]
+      summary: List active work types
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkType'
+
+  /measurement-units:
+    get:
+      tags: [measurement-units]
+      summary: List active measurement units for Select
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MeasurementUnit'
+
+  /executors:
+    get:
+      tags: [executors]
+      summary: List active executors for Select
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Executor'
+
+  /work-log-entries:
+    get:
+      tags: [work-log-entries]
+      summary: List journal entries with filter and sort
+      description: |
+        Client default on first journal open (FR-003): `date` = today (local).
+        Omit `date` and range to load all entries.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: dateFrom
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: dateTo
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkLogEntry'
+
+    post:
+      tags: [work-log-entries]
+      summary: Create journal entry (sets createdById from JWT)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWorkLogEntryRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkLogEntry'
+        '400':
+          description: Validation error
+        '401':
+          description: Unauthorized
+
+  /work-log-entries/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+
+    get:
+      tags: [work-log-entries]
+      summary: Get single entry
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkLogEntry'
+        '404':
+          description: Not found
+
+    patch:
+      tags: [work-log-entries]
+      summary: Update entry (author or admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateWorkLogEntryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkLogEntry'
+        '400':
+          description: Validation error
+        '403':
+          description: Forbidden — not author nor admin
+        '404':
+          description: Not found
+
+    delete:
+      tags: [work-log-entries]
+      summary: Delete entry (author or admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Deleted
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found

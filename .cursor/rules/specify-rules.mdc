@@ -1,0 +1,23 @@
+---
+alwaysApply: true
+---
+
+<!-- SPECKIT START -->
+For additional context about technologies, project structure, shell commands,
+and other important information, read the current feature plan at
+`specs/001-work-journal/plan.md`.
+
+**Project**: nest-react-test — NestJS backend + React frontend (TypeScript monorepo)
+
+**Current feature**: `001-work-journal` — Work log journal (журнал работ) for foreman
+
+**Stack**: PostgreSQL, TypeORM, JWT (roles foreman/admin), Vite, React Router, Ant Design, Docker Compose
+
+**Clarified**: combo units/executors + Other; default filter today; author-or-admin mutate
+
+**Structure**: `backend/` (NestJS API), `frontend/` (React UI), `specs/001-work-journal/` (spec, plan, contracts)
+
+**Governance**: `.specify/memory/constitution.md` — Constitution Check gates in every plan
+
+**Workflow**: specify → plan → tasks → implement (see `.specify/workflows/`)
+<!-- SPECKIT END -->
