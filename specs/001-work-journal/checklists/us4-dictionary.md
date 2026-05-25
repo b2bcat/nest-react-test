@@ -16,10 +16,10 @@
 
 ## Verification checklist
 
-- [ ] Seed contains ≥5 distinct work type names (Кладка перегородок, Монтаж опалубки, …)
-- [ ] `GET /api/work-types` returns only active types (e2e T065)
-- [ ] Entry form has no free-text field for work type name (test T049)
-- [ ] Journal table shows `workType.name`, not raw UUID
+- [x] Seed contains ≥5 distinct work type names (Кладка перегородок, Монтаж опалубки, …)
+- [x] `GET /api/work-types` returns only active types (e2e T065)
+- [x] Entry form has no free-text field for work type name (test T049)
+- [x] Journal table shows `workType.name`, not raw UUID
 
 ## Notes
 

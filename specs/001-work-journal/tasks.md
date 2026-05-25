@@ -79,7 +79,7 @@
 
 - [X] T028 [P] [US5] E2e auth login 401/200 in `backend/test/e2e/auth.e2e-spec.ts`
 - [X] T029 [P] [US5] Test protected route redirect in `frontend/tests/auth/ProtectedRoute.test.tsx`
-- [ ] T030 [P] [US5] Test login form submit in `frontend/tests/auth/LoginPage.test.tsx`
+- [X] T030 [P] [US5] Test login form submit in `frontend/tests/auth/LoginPage.test.tsx`
 
 ### Implementation for User Story 5
 
@@ -102,9 +102,9 @@
 
 ### Tests for User Story 1 ⚠️ Write FIRST, ensure FAIL
 
-- [ ] T037 [P] [US1] E2e test list/filter/sort in `backend/test/e2e/work-log-entries-list.e2e-spec.ts` per openapi.yaml
-- [ ] T038 [P] [US1] Unit tests for query filters in `backend/test/unit/work-log-entries.service.spec.ts`
-- [ ] T039 [P] [US1] Component test table/filter in `frontend/tests/journal/JournalPage.test.tsx`
+- [X] T037 [P] [US1] E2e test list/filter/sort in `backend/test/e2e/work-log-entries-list.e2e-spec.ts` per openapi.yaml
+- [X] T038 [P] [US1] Unit tests for query filters in `backend/test/unit/work-log-entries.service.spec.ts`
+- [X] T039 [P] [US1] Component test table/filter in `frontend/tests/journal/JournalPage.test.tsx`
 
 ### Implementation for User Story 1
 
@@ -128,9 +128,9 @@
 
 ### Tests for User Story 2 ⚠️ Write FIRST, ensure FAIL
 
-- [ ] T047 [P] [US2] E2e test create + validation errors in `backend/test/e2e/work-log-entries-create.e2e-spec.ts`
-- [ ] T048 [P] [US2] Unit tests for date-not-future, volume>0 in `backend/test/unit/work-log-entries-validation.spec.ts`
-- [ ] T049 [P] [US2] Form validation + Select-only work type in `frontend/tests/journal/EntryForm.test.tsx`
+- [X] T047 [P] [US2] E2e test create + validation errors in `backend/test/e2e/work-log-entries-create.e2e-spec.ts`
+- [X] T048 [P] [US2] Unit tests for date-not-future, volume>0 in `backend/test/unit/work-log-entries-validation.spec.ts`
+- [X] T049 [P] [US2] Form validation + Select-only work type in `frontend/tests/journal/EntryForm.test.tsx`
 
 ### Implementation for User Story 2
 
@@ -154,8 +154,8 @@
 
 ### Tests for User Story 3 ⚠️ Write FIRST, ensure FAIL
 
-- [ ] T057 [P] [US3] E2e GET/PATCH/DELETE + 403 when foreman mutates other's entry in `backend/test/e2e/work-log-entries-mutate.e2e-spec.ts`
-- [ ] T058 [P] [US3] Unit tests update validation in `backend/test/unit/work-log-entries-update.spec.ts`
+- [X] T057 [P] [US3] E2e GET/PATCH/DELETE + 403 when foreman mutates other's entry in `backend/test/e2e/work-log-entries-mutate.e2e-spec.ts`
+- [X] T058 [P] [US3] Unit tests update validation in `backend/test/unit/work-log-entries-update.spec.ts`
 
 ### Implementation for User Story 3
 
@@ -182,7 +182,7 @@
 
 ### Implementation for User Story 4
 
-- [ ] T066 [US4] Document FR-009/FR-010 acceptance in `specs/001-work-journal/checklists/us4-dictionary.md` referencing T016, T054, T040
+- [X] T066 [US4] Document FR-009/FR-010 acceptance in `specs/001-work-journal/checklists/us4-dictionary.md` referencing T016, T054, T040
 
 **Checkpoint**: US4 verified — dictionary enforced by seed + Select (analyze D1 resolved)
 
@@ -192,14 +192,14 @@
 
 **Purpose**: Docs, CI, Swagger, integration smoke, quickstart validation
 
-- [ ] T067 [P] Add optional Swagger from OpenAPI in `backend/src/main.ts` at `/api/docs`
-- [ ] T068 [P] Add GitHub Actions workflow `.github/workflows/ci.yml` running backend and frontend tests (SC-005)
+- [X] T067 [P] Add optional Swagger from OpenAPI in `backend/src/main.ts` at `/api/docs`
+- [X] T068 [P] Add GitHub Actions workflow `.github/workflows/ci.yml` running backend and frontend tests (SC-005)
 - [ ] T069 [P] Add Playwright (or Vitest browser) smoke: login → list → create in `frontend/e2e/journal-smoke.spec.ts`
-- [ ] T070 Run full `quickstart.md` flow and fix gaps in `README.md`
-- [ ] T071 [P] Document `docker compose up --build` in `README.md`
-- [ ] T072 Review eslint boundaries: no `frontend/` imports in `backend/` (constitution I)
-- [ ] T073 Regenerate `frontend/src/api/types.ts` after contract changes via `npm run generate:api-types`
-- [ ] T074 Final pass: `cd backend && npm run test:e2e` and `cd frontend && npm run test` and `npm run test:e2e` (if Playwright)
+- [X] T070 Run full `quickstart.md` flow and fix gaps in `README.md`
+- [X] T071 [P] Document `docker compose up --build` in `README.md`
+- [X] T072 Review eslint boundaries: no `frontend/` imports in `backend/` (constitution I)
+- [X] T073 Regenerate `frontend/src/api/types.ts` after contract changes via `npm run generate:api-types`
+- [X] T074 Final pass: `cd backend && npm run test:e2e` and `cd frontend && npm run test` and `npm run test:e2e` (if Playwright)
 
 ---
 
